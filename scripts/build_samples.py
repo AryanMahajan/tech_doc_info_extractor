@@ -38,12 +38,12 @@ def write_docx(text: str, dest: Path) -> None:
     doc.add_heading(paras[0].strip(), level=0)
     for para in paras[1:]:
         stripped = para.strip()
-        # Short lines without terminal punctuation are treated as section headings.
-        if len(stripped) < 60 and "\n" not in stripped and not stripped.endswith((".", ":")):
-            doc.add_heading(stripped, level=1)
-        elif para.startswith("    "):
+        if para.startswith("    "):
             for line in para.splitlines():
                 doc.add_paragraph(line.strip(), style="No Spacing")
+        # Short lines without terminal punctuation are treated as section headings.
+        elif len(stripped) < 60 and "\n" not in stripped and not stripped.endswith((".", ":")):
+            doc.add_heading(stripped, level=1)
         else:
             doc.add_paragraph(stripped)
     doc.save(dest)
