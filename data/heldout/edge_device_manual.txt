@@ -1,0 +1,17 @@
+EdgeSense Device Manual
+
+Hardware and Firmware
+
+The EdgeSense gateway runs firmware 4.1.2 on a Raspberry Pi 4. The firmware is written in C and uses FreeRTOS 10.5 on the sensor co-processor. The gateway itself runs Ubuntu 22.04 and communicates with the cloud over MQTT using the Eclipse Mosquitto 2.0 broker.
+
+Software Setup
+
+Install the companion CLI with pip install edgesense-cli==1.0.3. The CLI requires Python 3.9 or later. Register the device with edgesense register --name lab-01.
+
+Settings
+
+Edit /etc/edgesense/config.toml. The option sample_rate sets the sampling frequency and defaults to 50. Set upload_interval to 60 to upload once per minute. The variable EDGESENSE_API_KEY must contain your account key.
+
+Diagnostics
+
+A blinking red LED together with the log line "E (1234) wifi: connection timeout" indicates a network problem. If the CLI prints "requests.exceptions.ConnectionError", the gateway cannot reach the cloud endpoint.

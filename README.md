@@ -23,7 +23,7 @@ python -m spacy download en_core_web_sm
 python scripts/build_samples.py              # build the multi-format sample corpus
 python -m tdie extract data/samples -o outputs
 python -m tdie evaluate                      # precision / recall / F1 against gold labels
-python -m pytest                             # 37 tests
+python -m pytest                             # 59 tests + 5 known-limitation xfails
 ```
 
 `outputs/` will then contain:
@@ -99,18 +99,18 @@ More detail is in [`docs/methodology.md`](docs/methodology.md).
 The project uses two annotated sets (see [`docs/evaluation/`](docs/evaluation/README.md)):
 
 - **Development set**: 6 documents that the rules were developed on. These scores are an upper bound.
-- **Held-out set**: 3 documents written and annotated after development. Nothing was tuned on them.
+- **Held-out set**: 7 documents in two batches, written and annotated after development. Nothing was tuned on them.
 
 | Type | Dev F1 | Held-out P | Held-out R | Held-out F1 |
 |------|------:|------:|------:|------:|
-| Technologies | 0.990 | 0.939 | 0.795 | 0.861 |
-| Versions | 1.000 | 1.000 | 0.885 | 0.939 |
-| Dependencies (labelled) | 0.879 | 0.500 | 0.150 | 0.231 |
-| Errors | 1.000 | 1.000 | 0.778 | 0.875 |
-| Configurations | 0.980 | 0.867 | 0.765 | 0.812 |
-| **Macro-F1** | **0.970** | | | **0.744** |
+| Technologies | 0.990 | 0.952 | 0.779 | 0.857 |
+| Versions | 1.000 | 1.000 | 0.873 | 0.932 |
+| Dependencies (labelled) | 0.879 | 0.500 | 0.204 | 0.290 |
+| Errors | 1.000 | 1.000 | 0.833 | 0.909 |
+| Configurations | 0.980 | 0.941 | 0.780 | 0.853 |
+| **Macro-F1** | **0.970** | | | **0.768** |
 
-On new documents, entity, version, error and configuration extraction stay accurate, with high precision. Relation extraction is the weak part: the fixed list of trigger verbs misses phrasings it has not seen. The [error analysis](docs/evaluation/README.md#what-the-held-out-errors-show) covers each miss and the next steps.
+On new documents, entity, version, error and configuration extraction stay accurate, with high precision. Relation extraction is the weak part: the fixed list of trigger verbs misses phrasings it has not seen. **[`results.md`](results.md)** has the full results: test suite, coverage, per-document scores, error analysis and performance.
 
 ## Project structure
 
@@ -133,6 +133,7 @@ data/
   samples/              multi-format corpus (TXT, MD, DOCX, PDF)
   heldout/              held-out test documents
   annotations/          gold labels (dev and held-out)
+results.md              test, evaluation and performance results
 docs/                   methodology and evaluation reports
 examples/               sample outputs
 notebooks/demo.ipynb    walkthrough

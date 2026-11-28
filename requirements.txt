@@ -5,3 +5,4 @@ python-docx>=1.1
 pandas>=2.0
 pytest>=7.0
 # English pipeline for spaCy:  python -m spacy download en_core_web_sm
+pytest-cov>=4.0

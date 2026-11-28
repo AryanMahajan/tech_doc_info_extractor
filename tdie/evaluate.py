@@ -211,6 +211,14 @@ def render_markdown(report: dict) -> str:
             f"| {row['document']} | {row['technologies_f1']:.2f} | {row['versions_f1']:.2f} | {row['dependencies_f1']:.2f} "
             f"| {row['errors_partial_f1']:.2f} | {row['configurations_f1']:.2f} |"
         )
+    if report.get("batches"):
+        lines += ["", "## Subsets", "", "| Subset | Tech | Versions | Deps | Errors (partial) | Config | Macro-F1 |",
+                  "|--------|-----:|---------:|-----:|-----------------:|-------:|---------:|"]
+        for name, b in report["batches"].items():
+            lines.append(
+                f"| {name} | {b['technologies']['f1']:.2f} | {b['versions']['f1']:.2f} | {b['dependencies']['f1']:.2f} "
+                f"| {b['errors_partial']['f1']:.2f} | {b['configurations']['f1']:.2f} | {b['macro_f1_main']:.3f} |"
+            )
     lines += ["", "## Error analysis", ""]
     for doc_id, analysis in report["analysis"].items():
         lines.append(f"### {doc_id}")
@@ -229,10 +237,15 @@ def render_markdown(report: dict) -> str:
 def main(args) -> int:
     from .pipeline import TechDocExtractor
 
-    gold = json.loads(Path(args.gold).read_text(encoding="utf-8"))
-    gold = {k: v for k, v in gold.items() if not k.startswith("_")}
+    raw_gold = json.loads(Path(args.gold).read_text(encoding="utf-8"))
+    gold = {k: v for k, v in raw_gold.items() if not k.startswith("_")}
     results = TechDocExtractor(model=args.model).extract_many([args.samples])
     report = evaluate(results, gold)
+    # Optional named subsets of documents, e.g. annotation batches.
+    report["batches"] = {
+        name: evaluate([r for r in results if r["document"]["id"] in ids], {k: gold[k] for k in ids if k in gold})["overall"]
+        for name, ids in raw_gold.get("_batches", {}).items()
+    }
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     (out / "evaluation.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -244,5 +257,7 @@ def main(args) -> int:
         print(f"{LABELS[cat]:28s} P={s['precision']:.3f} R={s['recall']:.3f} F1={s['f1']:.3f}")
     print(f"{'Config value accuracy':28s} {o['config_value_accuracy']['accuracy']:.3f}")
     print(f"{'Macro-F1 (main types)':28s} {o['macro_f1_main']:.3f}")
+    for name, b in report["batches"].items():
+        print(f"{'Macro-F1 ' + name:28s} {b['macro_f1_main']:.3f}")
     print(f"Report written to {out / 'evaluation_report.md'}")
     return 0

@@ -1,0 +1,17 @@
+Frequently Asked Questions: Analytics Workbench
+
+Why does the workbench fail to start?
+
+Analytics Workbench 2.3 runs on Python 3.12 and uses Streamlit 1.31 for the interface. If startup fails with "ImportError: cannot import name 'cache' from 'streamlit'", upgrade Streamlit with pip install --upgrade streamlit.
+
+Why are my charts empty?
+
+Charts are drawn with Plotly 5.18. An empty chart usually means the query returned no rows. Check the WORKBENCH_DATA_SOURCE variable and confirm that DuckDB 0.10 can open the file.
+
+What does "MemoryError" mean?
+
+The workbench loads datasets into memory with Polars 0.20. Large files can raise MemoryError. Set the chunk_size option to 100000 to stream the file instead.
+
+How do I run it in Docker?
+
+Build the image with docker build -t workbench . and start it with docker run -p 8501:8501 workbench. The container is based on Debian 12.

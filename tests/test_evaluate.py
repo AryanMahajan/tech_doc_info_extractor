@@ -49,3 +49,18 @@ def test_gold_against_itself_is_perfect():
         if isinstance(s, dict) and "f1" in s:
             assert s["f1"] == 1.0, cat
     assert report["overall"]["config_value_accuracy"]["accuracy"] == 1.0
+
+
+def test_evaluate_cli_writes_reports_with_batches(tmp_path):
+    from tdie.cli import main
+
+    root = GOLD.parents[2]
+    out = tmp_path / "eval"
+    assert main(["evaluate", "--samples", str(root / "data" / "heldout"),
+                 "--gold", str(root / "data" / "annotations" / "gold_heldout.json"), "-o", str(out)]) == 0
+    report = json.loads((out / "evaluation.json").read_text(encoding="utf-8"))
+    assert set(report["batches"]) == {"batch1", "batch2"}
+    assert len(report["per_document"]) == 7
+    md = (out / "evaluation_report.md").read_text(encoding="utf-8")
+    assert "## Subsets" in md and "## Error analysis" in md
+    assert (out / "per_document.csv").exists()
