@@ -198,7 +198,7 @@ def load_document(path: str | Path) -> RawDocument:
     else:
         blocks = _load_pdf(path)
 
-    return RawDocument(doc_id=path.stem, source=str(path), fmt=ext.lstrip("."), blocks=blocks)
+    return RawDocument(doc_id=path.stem, source=path.as_posix(), fmt=ext.lstrip("."), blocks=blocks)
 
 
 def iter_documents(directory: str | Path) -> list[RawDocument]:

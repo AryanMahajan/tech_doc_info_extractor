@@ -1,0 +1,53 @@
+document,source,relation,target,target_version,target_constraint,method,section,evidence
+api_reference_payments,PayLink,USES,Node.js,18,==18,dependency,Overview,The PayLink API is a RESTful service implemented in Node.js 18 using the Express 4.18 framework.
+api_reference_payments,PayLink,USES,Express,4.18,==4.18,dependency,Overview,The PayLink API is a RESTful service implemented in Node.js 18 using the Express 4.18 framework.
+api_reference_payments,paylink-python,REQUIRES,requests,2.31,==2.31,dependency,Overview,The Python SDK (paylink-python 1.7.0) requires the requests library 2.31 and supports Python 3.8 through Python 3.12.
+api_reference_payments,paylink-python,COMPATIBLE_WITH,Python,3.8,">=3.8,<=3.12",dependency,Overview,The Python SDK (paylink-python 1.7.0) requires the requests library 2.31 and supports Python 3.8 through Python 3.12.
+api_reference_payments,PayLink,REQUIRES,Java,11,>=11,dependency,SDK Installation,The Java SDK is distributed through Maven and requires Java 11 or higher.
+api_reference_payments,PayLink,REQUIRES,axios,1.6,==1.6,dependency,SDK Installation,The TypeScript SDK can be installed with npm install @paylink/sdk and depends on axios 1.6.
+incident_report_cluster,Delta Lake,REQUIRES,Apache Spark,3.4,==3.4,dependency,Root Cause,"The job is written in Scala 2.12 and depends on Delta Lake 2.4, which requires Spark 3.4."
+incident_report_cluster,Airflow,REQUIRES,Python,3.11,==3.11,dependency,Follow-up Actions,"Upgrade the Airflow 2.7 scheduler, which depends on Python 3.11, and migrate legacy Bash scripts to Python."
+install_guide_dataflow,DataFlow Server,REQUIRES,Python,3.9,>=3.9,dependency,System Requirements,"DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019."
+install_guide_dataflow,DataFlow Server,RUNS_ON,Ubuntu,20.04,==20.04,dependency,System Requirements,"DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019."
+install_guide_dataflow,DataFlow Server,RUNS_ON,Debian,11,==11,dependency,System Requirements,"DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019."
+install_guide_dataflow,DataFlow Server,RUNS_ON,Windows Server,2019,==2019,dependency,System Requirements,"DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019."
+install_guide_dataflow,DataFlow Server,USES,React,18.2,==18.2,dependency,System Requirements,The web dashboard is built with React 18.2 and is served by Nginx 1.24.
+install_guide_dataflow,DataFlow Server,USES,Nginx,1.24,==1.24,dependency,System Requirements,The web dashboard is built with React 18.2 and is served by Nginx 1.24.
+install_guide_dataflow,DataFlow Server,REQUIRES,PostgreSQL,14,==14,dependency,System Requirements,"A running PostgreSQL 14 instance is required for metadata storage, and Redis 7.0 is used as the task queue backend."
+install_guide_dataflow,DataFlow Server,USES,Redis,7.0,==7.0,dependency,System Requirements,"A running PostgreSQL 14 instance is required for metadata storage, and Redis 7.0 is used as the task queue backend."
+install_guide_dataflow,DataFlow Server,REQUIRES,Django,4.2,==4.2,dependency,Installing Dependencies,DataFlow depends on Django 4.2 and Celery 5.3.
+install_guide_dataflow,DataFlow Server,REQUIRES,Celery,5.3,==5.3,dependency,Installing Dependencies,DataFlow depends on Django 4.2 and Celery 5.3.
+install_guide_dataflow,DataFlow Server,REQUIRES,psycopg2,2.9.6,==2.9.6,dependency,Installing Dependencies,It also requires psycopg2 2.9.6 for database access.
+install_guide_dataflow,DataFlow Server,INCOMPATIBLE_WITH,Django,5.0,>=5.0,dependency,Installing Dependencies,Note that DataFlow is not compatible with Django 5.0 or later.
+install_guide_dataflow,DataFlow Server,USES,Apache Kafka,3.5,==3.5,dependency,Installing Dependencies,The ingestion worker uses Apache Kafka 3.5 for streaming and requires Java 17.
+install_guide_dataflow,DataFlow Server,REQUIRES,Java,17,==17,dependency,Installing Dependencies,The ingestion worker uses Apache Kafka 3.5 for streaming and requires Java 17.
+install_guide_dataflow,DataFlow Server,COMPATIBLE_WITH,Docker,24.0,==24.0,dependency,Installing Dependencies,Docker 24.0 and Kubernetes 1.28 are supported for container deployments.
+install_guide_dataflow,DataFlow Server,COMPATIBLE_WITH,Kubernetes,1.28,==1.28,dependency,Installing Dependencies,Docker 24.0 and Kubernetes 1.28 are supported for container deployments.
+research_paper_excerpt,PyTorch Lightning,REQUIRES,PyTorch,1.13,>=1.13,dependency,Experimental Setup,"Our training scripts are built on top of PyTorch Lightning 2.1, which requires PyTorch 1.13 or newer."
+shopfront_readme,Shopfront,USES,Next.js,14,==14,dependency,Shopfront Web Application,Shopfront is an e-commerce frontend built with Next.js 14 and React 18.
+shopfront_readme,Shopfront,USES,Tailwind CSS,3.3,==3.3,dependency,Shopfront Web Application,"Styling uses Tailwind CSS 3.3, and state management is handled by Redux Toolkit 1.9."
+shopfront_readme,Shopfront,USES,Redux Toolkit,1.9,==1.9,dependency,Shopfront Web Application,"Styling uses Tailwind CSS 3.3, and state management is handled by Redux Toolkit 1.9."
+shopfront_readme,Shopfront,WRITTEN_IN,Go,1.21,==1.21,dependency,Shopfront Web Application,The backend API is written in Go 1.21 using the Gin framework and stores data in MongoDB 7.0.
+shopfront_readme,Shopfront,USES,Gin,,,dependency,Shopfront Web Application,The backend API is written in Go 1.21 using the Gin framework and stores data in MongoDB 7.0.
+shopfront_readme,Shopfront,REQUIRES,TypeScript,5.2,==5.2,dependency,Getting Started,The application requires TypeScript 5.2 and is tested with Jest 29 and Playwright 1.40.
+shopfront_readme,Shopfront,USES,Jest,29,==29,dependency,Getting Started,The application requires TypeScript 5.2 and is tested with Jest 29 and Playwright 1.40.
+shopfront_readme,Shopfront,USES,Playwright,1.40,==1.40,dependency,Getting Started,The application requires TypeScript 5.2 and is tested with Jest 29 and Playwright 1.40.
+shopfront_readme,Shopfront,USES,Docker,,,dependency,Deployment,The production image is built with Docker and deployed to AWS using Terraform 1.6.
+shopfront_readme,Shopfront,RUNS_ON,AWS,,,dependency,Deployment,The production image is built with Docker and deployed to AWS using Terraform 1.6.
+shopfront_readme,Shopfront,USES,Terraform,1.6,==1.6,dependency,Deployment,The production image is built with Docker and deployed to AWS using Terraform 1.6.
+shopfront_readme,Shopfront,USES,GitHub Actions,,,dependency,Deployment,The CI pipeline runs on GitHub Actions and uses ESLint 8.52 for linting.
+shopfront_readme,Shopfront,USES,ESLint,8.52,==8.52,dependency,Deployment,The CI pipeline runs on GitHub Actions and uses ESLint 8.52 for linting.
+shopfront_readme,Shopfront,REQUIRES,Prisma,5.5,==5.5,dependency,Deployment,"Shopfront depends on Prisma 5.5 for database migrations, and Prisma requires Node.js 16.13 or newer."
+shopfront_readme,Prisma,REQUIRES,Node.js,16.13,>=16.13,dependency,Deployment,"Shopfront depends on Prisma 5.5 for database migrations, and Prisma requires Node.js 16.13 or newer."
+software_manual_visionkit,VisionKit,WRITTEN_IN,C++,,,dependency,Introduction,VisionKit 1.5.0 is an open-source computer vision toolkit written in C++ with Python bindings.
+software_manual_visionkit,VisionKit,USES,OpenCV,4.8,==4.8,dependency,Introduction,It is built on OpenCV 4.8 and uses TensorFlow 2.14 for deep learning inference.
+software_manual_visionkit,VisionKit,USES,TensorFlow,2.14,==2.14,dependency,Introduction,It is built on OpenCV 4.8 and uses TensorFlow 2.14 for deep learning inference.
+software_manual_visionkit,VisionKit,USES,Click,8.1,==8.1,dependency,Introduction,"The command-line interface is implemented with Click 8.1, and the optional GUI uses Qt 6.5."
+software_manual_visionkit,VisionKit,USES,Qt,6.5,==6.5,dependency,Introduction,"The command-line interface is implemented with Click 8.1, and the optional GUI uses Qt 6.5."
+software_manual_visionkit,VisionKit,REQUIRES,CMake,3.20,>=3.20,dependency,Installation,"VisionKit requires CMake 3.20 or higher and a compiler supporting C++17, such as GCC 11 or Clang 15."
+software_manual_visionkit,VisionKit,COMPATIBLE_WITH,C++,17,==17,dependency,Installation,"VisionKit requires CMake 3.20 or higher and a compiler supporting C++17, such as GCC 11 or Clang 15."
+software_manual_visionkit,VisionKit,COMPATIBLE_WITH,GCC,11,==11,dependency,Installation,"VisionKit requires CMake 3.20 or higher and a compiler supporting C++17, such as GCC 11 or Clang 15."
+software_manual_visionkit,VisionKit,COMPATIBLE_WITH,Clang,15,==15,dependency,Installation,"VisionKit requires CMake 3.20 or higher and a compiler supporting C++17, such as GCC 11 or Clang 15."
+software_manual_visionkit,VisionKit,COMPATIBLE_WITH,NumPy,1.24,==1.24,dependency,Installation,VisionKit is compatible with NumPy 1.24 and requires Pillow 10.0 for image IO.
+software_manual_visionkit,VisionKit,REQUIRES,Pillow,10.0,==10.0,dependency,Installation,VisionKit is compatible with NumPy 1.24 and requires Pillow 10.0 for image IO.
+software_manual_visionkit,VisionKit,REQUIRES,CUDA,11.8,==11.8,dependency,Installation,GPU acceleration requires CUDA 11.8 and cuDNN 8.6.

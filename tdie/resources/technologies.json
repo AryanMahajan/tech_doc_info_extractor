@@ -26,7 +26,7 @@
   },
   "database": {
     "PostgreSQL": {"aliases": ["Postgres"]}, "MySQL": {}, "SQLite": {}, "MongoDB": {}, "Redis": {}, "Elasticsearch": {},
-    "Cassandra": {}, "MariaDB": {}, "Oracle Database": {}, "DynamoDB": {}, "HDFS": {}, "Neo4j": {}
+    "Cassandra": {}, "MariaDB": {}, "Oracle Database": {}, "DynamoDB": {}, "HDFS": {}, "Neo4j": {}, "etcd": {}
   },
   "tool": {
     "Docker": {}, "Docker Compose": {}, "Kubernetes": {"aliases": ["K8s"]}, "kubectl": {}, "Helm": {"case_sensitive": true},

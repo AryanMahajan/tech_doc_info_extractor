@@ -1,0 +1,72 @@
+{
+  "documents": 6,
+  "totals": {
+    "technologies": 99,
+    "versions": 82,
+    "dependencies": 52,
+    "errors": 24,
+    "configurations": 53
+  },
+  "most_common_technologies": [
+    {
+      "name": "Python",
+      "documents": 5
+    },
+    {
+      "name": "pip",
+      "documents": 3
+    },
+    {
+      "name": "CUDA",
+      "documents": 2
+    },
+    {
+      "name": "Docker",
+      "documents": 2
+    },
+    {
+      "name": "Go",
+      "documents": 2
+    },
+    {
+      "name": "Java",
+      "documents": 2
+    },
+    {
+      "name": "Kubernetes",
+      "documents": 2
+    },
+    {
+      "name": "Node.js",
+      "documents": 2
+    },
+    {
+      "name": "NumPy",
+      "documents": 2
+    },
+    {
+      "name": "React",
+      "documents": 2
+    },
+    {
+      "name": "TypeScript",
+      "documents": 2
+    },
+    {
+      "name": "npm",
+      "documents": 2
+    },
+    {
+      "name": "AWS",
+      "documents": 1
+    },
+    {
+      "name": "Airflow",
+      "documents": 1
+    },
+    {
+      "name": "Apache Kafka",
+      "documents": 1
+    }
+  ]
+}

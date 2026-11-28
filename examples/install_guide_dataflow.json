@@ -1,0 +1,850 @@
+{
+  "document": {
+    "id": "install_guide_dataflow",
+    "source": "data/samples/install_guide_dataflow.docx",
+    "format": "docx",
+    "title": "DataFlow Server Installation Guide",
+    "sections": [
+      "System Requirements",
+      "Installing Dependencies",
+      "Configuration",
+      "Starting the Service",
+      "Troubleshooting"
+    ],
+    "segments": 24
+  },
+  "primary_system": "DataFlow Server",
+  "technologies": [
+    {
+      "name": "DataFlow Server",
+      "category": "software",
+      "mentions": 3,
+      "versions": [
+        "3.2.1"
+      ],
+      "sources": [
+        "ner",
+        "pattern"
+      ],
+      "sections": [
+        "System Requirements",
+        "Installing Dependencies"
+      ],
+      "is_primary": true
+    },
+    {
+      "name": "pip",
+      "category": "tool",
+      "mentions": 3,
+      "versions": [],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "Installing Dependencies",
+        "Troubleshooting"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Python",
+      "category": "language",
+      "mentions": 3,
+      "versions": [
+        "3.9"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "System Requirements",
+        "Installing Dependencies",
+        "Starting the Service"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Celery",
+      "category": "framework",
+      "mentions": 2,
+      "versions": [
+        "5.3"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "Installing Dependencies",
+        "Troubleshooting"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Django",
+      "category": "framework",
+      "mentions": 2,
+      "versions": [
+        "4.2",
+        "5.0"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "Installing Dependencies"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "database",
+      "mentions": 2,
+      "versions": [
+        "14"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "System Requirements",
+        "Troubleshooting"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Redis",
+      "category": "database",
+      "mentions": 2,
+      "versions": [
+        "7.0"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "System Requirements",
+        "Troubleshooting"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Apache Kafka",
+      "category": "tool",
+      "mentions": 1,
+      "versions": [
+        "3.5"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "Installing Dependencies"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Debian",
+      "category": "platform",
+      "mentions": 1,
+      "versions": [
+        "11"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "System Requirements"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Docker",
+      "category": "tool",
+      "mentions": 1,
+      "versions": [
+        "24.0"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "Installing Dependencies"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Docker Compose",
+      "category": "tool",
+      "mentions": 1,
+      "versions": [],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "Starting the Service"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Java",
+      "category": "language",
+      "mentions": 1,
+      "versions": [
+        "17"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "Installing Dependencies"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Kubernetes",
+      "category": "tool",
+      "mentions": 1,
+      "versions": [
+        "1.28"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "Installing Dependencies"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Nginx",
+      "category": "tool",
+      "mentions": 1,
+      "versions": [
+        "1.24"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "System Requirements"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "psycopg2",
+      "category": "library",
+      "mentions": 1,
+      "versions": [
+        "2.9.6"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "Installing Dependencies"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "psycopg2-binary",
+      "category": "library",
+      "mentions": 1,
+      "versions": [],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "Troubleshooting"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "React",
+      "category": "framework",
+      "mentions": 1,
+      "versions": [
+        "18.2"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "System Requirements"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Ubuntu",
+      "category": "platform",
+      "mentions": 1,
+      "versions": [
+        "20.04"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "System Requirements"
+      ],
+      "is_primary": false
+    },
+    {
+      "name": "Windows Server",
+      "category": "platform",
+      "mentions": 1,
+      "versions": [
+        "2019"
+      ],
+      "sources": [
+        "gazetteer"
+      ],
+      "sections": [
+        "System Requirements"
+      ],
+      "is_primary": false
+    }
+  ],
+  "versions": [
+    {
+      "technology": "DataFlow Server",
+      "version": "3.2.1",
+      "constraint": "==3.2.1",
+      "evidence": "DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019.",
+      "section": "System Requirements",
+      "segment": 0,
+      "method": "linked"
+    },
+    {
+      "technology": "Python",
+      "version": "3.9",
+      "constraint": ">=3.9",
+      "evidence": "DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019.",
+      "section": "System Requirements",
+      "segment": 0,
+      "method": "linked"
+    },
+    {
+      "technology": "Ubuntu",
+      "version": "20.04",
+      "constraint": "==20.04",
+      "evidence": "DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019.",
+      "section": "System Requirements",
+      "segment": 0,
+      "method": "linked"
+    },
+    {
+      "technology": "Debian",
+      "version": "11",
+      "constraint": "==11",
+      "evidence": "DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019.",
+      "section": "System Requirements",
+      "segment": 0,
+      "method": "linked"
+    },
+    {
+      "technology": "Windows Server",
+      "version": "2019",
+      "constraint": "==2019",
+      "evidence": "DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019.",
+      "section": "System Requirements",
+      "segment": 0,
+      "method": "linked"
+    },
+    {
+      "technology": "React",
+      "version": "18.2",
+      "constraint": "==18.2",
+      "evidence": "The web dashboard is built with React 18.2 and is served by Nginx 1.24.",
+      "section": "System Requirements",
+      "segment": 1,
+      "method": "linked"
+    },
+    {
+      "technology": "Nginx",
+      "version": "1.24",
+      "constraint": "==1.24",
+      "evidence": "The web dashboard is built with React 18.2 and is served by Nginx 1.24.",
+      "section": "System Requirements",
+      "segment": 1,
+      "method": "linked"
+    },
+    {
+      "technology": "PostgreSQL",
+      "version": "14",
+      "constraint": "==14",
+      "evidence": "A running PostgreSQL 14 instance is required for metadata storage, and Redis 7.0 is used as the task queue backend.",
+      "section": "System Requirements",
+      "segment": 2,
+      "method": "linked"
+    },
+    {
+      "technology": "Redis",
+      "version": "7.0",
+      "constraint": "==7.0",
+      "evidence": "A running PostgreSQL 14 instance is required for metadata storage, and Redis 7.0 is used as the task queue backend.",
+      "section": "System Requirements",
+      "segment": 2,
+      "method": "linked"
+    },
+    {
+      "technology": "Django",
+      "version": "4.2",
+      "constraint": "==4.2",
+      "evidence": "DataFlow depends on Django 4.2 and Celery 5.3.",
+      "section": "Installing Dependencies",
+      "segment": 3,
+      "method": "linked"
+    },
+    {
+      "technology": "Celery",
+      "version": "5.3",
+      "constraint": "==5.3",
+      "evidence": "DataFlow depends on Django 4.2 and Celery 5.3.",
+      "section": "Installing Dependencies",
+      "segment": 3,
+      "method": "linked"
+    },
+    {
+      "technology": "psycopg2",
+      "version": "2.9.6",
+      "constraint": "==2.9.6",
+      "evidence": "It also requires psycopg2 2.9.6 for database access.",
+      "section": "Installing Dependencies",
+      "segment": 4,
+      "method": "linked"
+    },
+    {
+      "technology": "Django",
+      "version": "5.0",
+      "constraint": ">=5.0",
+      "evidence": "Note that DataFlow is not compatible with Django 5.0 or later.",
+      "section": "Installing Dependencies",
+      "segment": 8,
+      "method": "linked"
+    },
+    {
+      "technology": "Apache Kafka",
+      "version": "3.5",
+      "constraint": "==3.5",
+      "evidence": "The ingestion worker uses Apache Kafka 3.5 for streaming and requires Java 17.",
+      "section": "Installing Dependencies",
+      "segment": 9,
+      "method": "linked"
+    },
+    {
+      "technology": "Java",
+      "version": "17",
+      "constraint": "==17",
+      "evidence": "The ingestion worker uses Apache Kafka 3.5 for streaming and requires Java 17.",
+      "section": "Installing Dependencies",
+      "segment": 9,
+      "method": "linked"
+    },
+    {
+      "technology": "Docker",
+      "version": "24.0",
+      "constraint": "==24.0",
+      "evidence": "Docker 24.0 and Kubernetes 1.28 are supported for container deployments.",
+      "section": "Installing Dependencies",
+      "segment": 10,
+      "method": "linked"
+    },
+    {
+      "technology": "Kubernetes",
+      "version": "1.28",
+      "constraint": "==1.28",
+      "evidence": "Docker 24.0 and Kubernetes 1.28 are supported for container deployments.",
+      "section": "Installing Dependencies",
+      "segment": 10,
+      "method": "linked"
+    },
+    {
+      "technology": "DataFlow Server",
+      "version": "4.0",
+      "constraint": "==4.0",
+      "evidence": "Warning: DeprecationWarning: the 'dataflow.legacy' module is deprecated and will be removed in version 4.0.",
+      "section": "Troubleshooting",
+      "segment": 23,
+      "method": "release"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "DataFlow Server",
+      "relation": "REQUIRES",
+      "target": "Python",
+      "target_version": "3.9",
+      "target_constraint": ">=3.9",
+      "evidence": "DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019.",
+      "section": "System Requirements",
+      "segment": 0,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "RUNS_ON",
+      "target": "Ubuntu",
+      "target_version": "20.04",
+      "target_constraint": "==20.04",
+      "evidence": "DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019.",
+      "section": "System Requirements",
+      "segment": 0,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "RUNS_ON",
+      "target": "Debian",
+      "target_version": "11",
+      "target_constraint": "==11",
+      "evidence": "DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019.",
+      "section": "System Requirements",
+      "segment": 0,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "RUNS_ON",
+      "target": "Windows Server",
+      "target_version": "2019",
+      "target_constraint": "==2019",
+      "evidence": "DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019.",
+      "section": "System Requirements",
+      "segment": 0,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "USES",
+      "target": "React",
+      "target_version": "18.2",
+      "target_constraint": "==18.2",
+      "evidence": "The web dashboard is built with React 18.2 and is served by Nginx 1.24.",
+      "section": "System Requirements",
+      "segment": 1,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "USES",
+      "target": "Nginx",
+      "target_version": "1.24",
+      "target_constraint": "==1.24",
+      "evidence": "The web dashboard is built with React 18.2 and is served by Nginx 1.24.",
+      "section": "System Requirements",
+      "segment": 1,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "REQUIRES",
+      "target": "PostgreSQL",
+      "target_version": "14",
+      "target_constraint": "==14",
+      "evidence": "A running PostgreSQL 14 instance is required for metadata storage, and Redis 7.0 is used as the task queue backend.",
+      "section": "System Requirements",
+      "segment": 2,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "USES",
+      "target": "Redis",
+      "target_version": "7.0",
+      "target_constraint": "==7.0",
+      "evidence": "A running PostgreSQL 14 instance is required for metadata storage, and Redis 7.0 is used as the task queue backend.",
+      "section": "System Requirements",
+      "segment": 2,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "REQUIRES",
+      "target": "Django",
+      "target_version": "4.2",
+      "target_constraint": "==4.2",
+      "evidence": "DataFlow depends on Django 4.2 and Celery 5.3.",
+      "section": "Installing Dependencies",
+      "segment": 3,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "REQUIRES",
+      "target": "Celery",
+      "target_version": "5.3",
+      "target_constraint": "==5.3",
+      "evidence": "DataFlow depends on Django 4.2 and Celery 5.3.",
+      "section": "Installing Dependencies",
+      "segment": 3,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "REQUIRES",
+      "target": "psycopg2",
+      "target_version": "2.9.6",
+      "target_constraint": "==2.9.6",
+      "evidence": "It also requires psycopg2 2.9.6 for database access.",
+      "section": "Installing Dependencies",
+      "segment": 4,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "INCOMPATIBLE_WITH",
+      "target": "Django",
+      "target_version": "5.0",
+      "target_constraint": ">=5.0",
+      "evidence": "Note that DataFlow is not compatible with Django 5.0 or later.",
+      "section": "Installing Dependencies",
+      "segment": 8,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "USES",
+      "target": "Apache Kafka",
+      "target_version": "3.5",
+      "target_constraint": "==3.5",
+      "evidence": "The ingestion worker uses Apache Kafka 3.5 for streaming and requires Java 17.",
+      "section": "Installing Dependencies",
+      "segment": 9,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "REQUIRES",
+      "target": "Java",
+      "target_version": "17",
+      "target_constraint": "==17",
+      "evidence": "The ingestion worker uses Apache Kafka 3.5 for streaming and requires Java 17.",
+      "section": "Installing Dependencies",
+      "segment": 9,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "COMPATIBLE_WITH",
+      "target": "Docker",
+      "target_version": "24.0",
+      "target_constraint": "==24.0",
+      "evidence": "Docker 24.0 and Kubernetes 1.28 are supported for container deployments.",
+      "section": "Installing Dependencies",
+      "segment": 10,
+      "method": "dependency"
+    },
+    {
+      "source": "DataFlow Server",
+      "relation": "COMPATIBLE_WITH",
+      "target": "Kubernetes",
+      "target_version": "1.28",
+      "target_constraint": "==1.28",
+      "evidence": "Docker 24.0 and Kubernetes 1.28 are supported for container deployments.",
+      "section": "Installing Dependencies",
+      "segment": 10,
+      "method": "dependency"
+    }
+  ],
+  "errors": [
+    {
+      "type": "ModuleNotFoundError",
+      "message": "No module named 'psycopg2'",
+      "severity": "error",
+      "text": "ModuleNotFoundError: No module named 'psycopg2'",
+      "segment": 20,
+      "technology": "pip",
+      "section": "Troubleshooting",
+      "evidence": "If you see \"ModuleNotFoundError: No module named 'psycopg2'\", install the binary package with pip install psycopg2-binary."
+    },
+    {
+      "type": "django.db.utils.OperationalError",
+      "message": "could not connect to server: Connection refused",
+      "severity": "error",
+      "text": "django.db.utils.OperationalError: could not connect to server: Connection refused",
+      "segment": 21,
+      "technology": "Django",
+      "section": "Troubleshooting",
+      "evidence": "The error \"django.db.utils.OperationalError: could not connect to server: Connection refused\" indicates that PostgreSQL is not running or DATABASE_URL is incorrect."
+    },
+    {
+      "type": "ConnectionRefusedError",
+      "message": null,
+      "severity": "error",
+      "text": "ConnectionRefusedError",
+      "segment": 22,
+      "technology": "Celery",
+      "section": "Troubleshooting",
+      "evidence": "A ConnectionRefusedError raised by the Celery worker usually means Redis is unreachable on REDIS_PORT."
+    },
+    {
+      "type": "DeprecationWarning",
+      "message": "the 'dataflow.legacy' module is deprecated and will be removed in version 4.0",
+      "severity": "warning",
+      "text": "DeprecationWarning: the 'dataflow.legacy' module is deprecated and will be removed in version 4.0",
+      "segment": 23,
+      "technology": null,
+      "section": "Troubleshooting",
+      "evidence": "Warning: DeprecationWarning: the 'dataflow.legacy' module is deprecated and will be removed in version 4.0."
+    }
+  ],
+  "configurations": [
+    {
+      "type": "command",
+      "name": "pip install -r requirements.txt",
+      "value": null,
+      "segment": 6,
+      "technology": "pip",
+      "section": "Installing Dependencies",
+      "evidence": "pip install -r requirements.txt"
+    },
+    {
+      "type": "config_file",
+      "name": "requirements.txt",
+      "value": null,
+      "segment": 6,
+      "technology": null,
+      "section": "Installing Dependencies",
+      "evidence": "pip install -r requirements.txt"
+    },
+    {
+      "type": "command",
+      "name": "pip install dataflow-server==3.2.1",
+      "value": null,
+      "segment": 7,
+      "technology": "pip",
+      "section": "Installing Dependencies",
+      "evidence": "Alternatively, install the core package directly using pip install dataflow-server==3.2.1."
+    },
+    {
+      "type": "env_var",
+      "name": "DATABASE_URL",
+      "value": "postgresql://dataflow:secret@localhost:5432/dataflow",
+      "segment": 12,
+      "technology": null,
+      "section": "Configuration",
+      "evidence": "export DATABASE_URL=postgresql://dataflow:secret@localhost:5432/dataflow"
+    },
+    {
+      "type": "env_var",
+      "name": "REDIS_HOST",
+      "value": "localhost",
+      "segment": 13,
+      "technology": "Redis",
+      "section": "Configuration",
+      "evidence": "export REDIS_HOST=localhost"
+    },
+    {
+      "type": "env_var",
+      "name": "REDIS_PORT",
+      "value": "6379",
+      "segment": 14,
+      "technology": "Redis",
+      "section": "Configuration",
+      "evidence": "export REDIS_PORT=6379"
+    },
+    {
+      "type": "env_var",
+      "name": "DATAFLOW_DEBUG",
+      "value": "false",
+      "segment": 15,
+      "technology": "DataFlow Server",
+      "section": "Configuration",
+      "evidence": "export DATAFLOW_DEBUG=false"
+    },
+    {
+      "type": "parameter",
+      "name": "max_workers",
+      "value": "8",
+      "segment": 16,
+      "technology": null,
+      "section": "Configuration",
+      "evidence": "In config.yaml, set max_workers to 8 and set timeout to 30 seconds."
+    },
+    {
+      "type": "parameter",
+      "name": "timeout",
+      "value": "30 seconds",
+      "segment": 16,
+      "technology": null,
+      "section": "Configuration",
+      "evidence": "In config.yaml, set max_workers to 8 and set timeout to 30 seconds."
+    },
+    {
+      "type": "config_file",
+      "name": "config.yaml",
+      "value": null,
+      "segment": 16,
+      "technology": null,
+      "section": "Configuration",
+      "evidence": "In config.yaml, set max_workers to 8 and set timeout to 30 seconds."
+    },
+    {
+      "type": "parameter",
+      "name": "log_level",
+      "value": "INFO",
+      "segment": 17,
+      "technology": null,
+      "section": "Configuration",
+      "evidence": "The parameter log_level defaults to INFO."
+    },
+    {
+      "type": "parameter",
+      "name": "ssl_enabled",
+      "value": "true",
+      "segment": 18,
+      "technology": null,
+      "section": "Configuration",
+      "evidence": "To enable TLS, set ssl_enabled = true and point ssl_cert_path to your certificate file."
+    },
+    {
+      "type": "parameter",
+      "name": "ssl_cert_path",
+      "value": null,
+      "segment": 18,
+      "technology": null,
+      "section": "Configuration",
+      "evidence": "To enable TLS, set ssl_enabled = true and point ssl_cert_path to your certificate file."
+    },
+    {
+      "type": "command",
+      "name": "python manage.py migrate",
+      "value": null,
+      "segment": 19,
+      "technology": "Python",
+      "section": "Starting the Service",
+      "evidence": "Run python manage.py migrate to initialise the database schema, then start the server with docker compose up -d. The dashboard listens on port 8080 by default."
+    },
+    {
+      "type": "command",
+      "name": "docker compose up -d",
+      "value": null,
+      "segment": 19,
+      "technology": "Docker",
+      "section": "Starting the Service",
+      "evidence": "Run python manage.py migrate to initialise the database schema, then start the server with docker compose up -d. The dashboard listens on port 8080 by default."
+    },
+    {
+      "type": "command",
+      "name": "pip install psycopg2-binary",
+      "value": null,
+      "segment": 20,
+      "technology": "pip",
+      "section": "Troubleshooting",
+      "evidence": "If you see \"ModuleNotFoundError: No module named 'psycopg2'\", install the binary package with pip install psycopg2-binary."
+    },
+    {
+      "type": "env_var",
+      "name": "DATABASE_URL",
+      "value": null,
+      "segment": 21,
+      "technology": null,
+      "section": "Troubleshooting",
+      "evidence": "The error \"django.db.utils.OperationalError: could not connect to server: Connection refused\" indicates that PostgreSQL is not running or DATABASE_URL is incorrect."
+    }
+  ],
+  "metadata": {
+    "extractor_version": "0.1.0",
+    "spacy_model": "en_core_web_sm"
+  }
+}
