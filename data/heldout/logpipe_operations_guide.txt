@@ -1,0 +1,17 @@
+LogPipe Operations Guide
+
+Overview
+
+LogPipe 0.9.4 is a log shipping agent implemented in Rust. It forwards events to Elasticsearch 7.17 or to an Apache Kafka 3.6 topic. The agent needs OpenSSL 3.0 for TLS and is packaged for Debian 12 and CentOS 7.
+
+Running the Agent
+
+Start the agent with systemctl start logpipe. Logs are rotated by logrotate. On container hosts, LogPipe ships as a Docker image and can be deployed with Helm 3.13 onto Kubernetes 1.29.
+
+Settings
+
+The main settings live in /etc/logpipe/logpipe.yaml. The key batch_size controls how many events are sent per request and defaults to 500. Set flush_interval to 5s for low-latency shipping. The environment variable LOGPIPE_TOKEN holds the ingestion token, and LOGPIPE_ENDPOINT=https://ingest.example.com overrides the destination.
+
+Troubleshooting
+
+When the destination is down the agent logs "ERROR sink: connection reset by peer" and retries with backoff. A PermissionDenied error at startup means the agent cannot read /var/log/syslog. If OpenSSL is missing, the binary aborts with "error while loading shared libraries: libssl.so.3".

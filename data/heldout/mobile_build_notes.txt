@@ -1,0 +1,17 @@
+Mobile App Build Notes
+
+Toolchain
+
+The Android client is written in Kotlin 1.9 and built with Gradle 8.4. It targets Android 14 and requires a JDK 17 installation. The iOS client uses Swift 5.9 and needs Xcode 15. Both clients talk to a GraphQL API served by Apollo Server 4.
+
+Dependencies
+
+The Android app depends on Retrofit 2.9 for networking and Room 2.6 for local storage. Crash reports are sent to Sentry. Continuous integration runs on Jenkins with Fastlane 2.217 for signing.
+
+Configuration
+
+Builds read the API host from the environment variable API_BASE_URL and the signing key path from ANDROID_KEYSTORE_PATH. In gradle.properties, set org.gradle.jvmargs to -Xmx4g to avoid daemon crashes.
+
+Common Failures
+
+"Execution failed for task ':app:mergeDebugResources'" usually indicates a duplicate resource. A java.lang.NullPointerException in the login screen was fixed in release 3.1.2. Gradle may print "Deprecated Gradle features were used in this build" which is only a warning.

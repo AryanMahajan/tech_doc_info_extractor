@@ -1,0 +1,122 @@
+{
+  "_guidelines": "Manually annotated from data/raw. technologies: software, languages, libraries, tools, platforms and the documented system itself (ML models and methods excluded; names only inside quoted error messages excluded). versions: (technology, version) for every stated version. dependencies: (source, relation, target) with relation in REQUIRES, USES, WRITTEN_IN, RUNS_ON, COMPATIBLE_WITH, INCOMPATIBLE_WITH; statements about the documented system's components are attributed to the system. errors: the full error string as written. configurations: (type, name, value); value may be a list of accepted values or null when the document gives none.",
+  "api_reference_payments": {
+    "technologies": ["PayLink", "Node.js", "Express", "Python", "Java", "Go", "TypeScript", "paylink-python", "requests", "Maven", "npm", "axios", "pip"],
+    "versions": [["Node.js", "18"], ["Express", "4.18"], ["paylink-python", "1.7.0"], ["requests", "2.31"], ["Python", "3.8"], ["Python", "3.12"], ["Java", "11"], ["axios", "1.6"], ["PayLink", "2.4.0"], ["PayLink", "2.3.2"], ["PayLink", "2.0"]],
+    "dependencies": [
+      ["PayLink", "USES", "Node.js"], ["PayLink", "USES", "Express"],
+      ["paylink-python", "REQUIRES", "requests"], ["paylink-python", "COMPATIBLE_WITH", "Python"],
+      ["PayLink", "REQUIRES", "Java"], ["PayLink", "REQUIRES", "axios"],
+      ["PayLink", "COMPATIBLE_WITH", "Python"], ["PayLink", "COMPATIBLE_WITH", "Java"],
+      ["PayLink", "COMPATIBLE_WITH", "Go"], ["PayLink", "COMPATIBLE_WITH", "TypeScript"]
+    ],
+    "errors": [
+      "HTTP 401: Unauthorized: invalid API key", "HTTP 404: Not Found: payment does not exist",
+      "HTTP 429: Too Many Requests", "HTTP 500: Internal Server Error",
+      "paylink.errors.AuthenticationError", "paylink.errors.RateLimitError",
+      "requests.exceptions.Timeout", "TypeError"
+    ],
+    "configurations": [
+      ["env_var", "PAYLINK_API_KEY", null], ["env_var", "PAYLINK_BASE_URL", null],
+      ["parameter", "retry_after", null], ["parameter", "max_retries", "3"],
+      ["command", "pip install paylink-python", null], ["command", "npm install @paylink/sdk", null]
+    ]
+  },
+  "incident_report_cluster": {
+    "technologies": ["Apache Spark", "Hadoop", "Kubernetes", "Prometheus", "Grafana", "Elasticsearch", "Kibana", "HDFS", "Scala", "Delta Lake", "kubectl", "Airflow", "Python", "Bash"],
+    "versions": [["Apache Spark", "3.4.1"], ["Hadoop", "3.3.6"], ["Kubernetes", "1.27"], ["Prometheus", "2.47"], ["Grafana", "10.1"], ["Elasticsearch", "8.10"], ["Kibana", "8.10"], ["Scala", "2.12"], ["Delta Lake", "2.4"], ["Apache Spark", "3.4"], ["Airflow", "2.7"], ["Python", "3.11"]],
+    "dependencies": [
+      ["Apache Spark", "RUNS_ON", "Hadoop"], ["Delta Lake", "REQUIRES", "Apache Spark"], ["Airflow", "REQUIRES", "Python"]
+    ],
+    "errors": [
+      "java.lang.OutOfMemoryError: Java heap space",
+      "org.apache.spark.SparkException: Job aborted due to stage failure",
+      "WARN: Low disk space on /data volume", "CrashLoopBackOff"
+    ],
+    "configurations": [
+      ["parameter", "spark.executor.memory", ["4g", "8g"]], ["parameter", "spark.driver.memory", ["2g", "4g"]],
+      ["env_var", "SPARK_HOME", "/opt/spark"], ["command", "kubectl rollout restart deployment/spark-driver", null]
+    ]
+  },
+  "install_guide_dataflow": {
+    "technologies": ["DataFlow Server", "Python", "Ubuntu", "Debian", "Windows Server", "React", "Nginx", "PostgreSQL", "Redis", "Django", "Celery", "psycopg2", "pip", "Apache Kafka", "Java", "Docker", "Kubernetes", "Docker Compose", "psycopg2-binary"],
+    "versions": [["DataFlow Server", "3.2.1"], ["Python", "3.9"], ["Ubuntu", "20.04"], ["Debian", "11"], ["Windows Server", "2019"], ["React", "18.2"], ["Nginx", "1.24"], ["PostgreSQL", "14"], ["Redis", "7.0"], ["Django", "4.2"], ["Celery", "5.3"], ["psycopg2", "2.9.6"], ["Django", "5.0"], ["Apache Kafka", "3.5"], ["Java", "17"], ["Docker", "24.0"], ["Kubernetes", "1.28"], ["DataFlow Server", "4.0"]],
+    "dependencies": [
+      ["DataFlow Server", "REQUIRES", "Python"], ["DataFlow Server", "RUNS_ON", "Ubuntu"], ["DataFlow Server", "RUNS_ON", "Debian"],
+      ["DataFlow Server", "RUNS_ON", "Windows Server"], ["DataFlow Server", "USES", "React"], ["DataFlow Server", "USES", "Nginx"],
+      ["DataFlow Server", "REQUIRES", "PostgreSQL"], ["DataFlow Server", "USES", "Redis"], ["DataFlow Server", "REQUIRES", "Django"],
+      ["DataFlow Server", "REQUIRES", "Celery"], ["DataFlow Server", "REQUIRES", "psycopg2"], ["DataFlow Server", "INCOMPATIBLE_WITH", "Django"],
+      ["DataFlow Server", "USES", "Apache Kafka"], ["DataFlow Server", "REQUIRES", "Java"], ["DataFlow Server", "COMPATIBLE_WITH", "Docker"],
+      ["DataFlow Server", "COMPATIBLE_WITH", "Kubernetes"]
+    ],
+    "errors": [
+      "ModuleNotFoundError: No module named 'psycopg2'",
+      "django.db.utils.OperationalError: could not connect to server: Connection refused",
+      "ConnectionRefusedError",
+      "DeprecationWarning: the 'dataflow.legacy' module is deprecated and will be removed in version 4.0"
+    ],
+    "configurations": [
+      ["command", "pip install -r requirements.txt", null], ["command", "pip install dataflow-server==3.2.1", null],
+      ["command", "python manage.py migrate", null], ["command", "docker compose up -d", null], ["command", "pip install psycopg2-binary", null],
+      ["env_var", "DATABASE_URL", "postgresql://dataflow:secret@localhost:5432/dataflow"], ["env_var", "REDIS_HOST", "localhost"],
+      ["env_var", "REDIS_PORT", "6379"], ["env_var", "DATAFLOW_DEBUG", "false"],
+      ["parameter", "max_workers", "8"], ["parameter", "timeout", ["30", "30 seconds"]], ["parameter", "log_level", "INFO"],
+      ["parameter", "ssl_enabled", "true"], ["parameter", "ssl_cert_path", null], ["parameter", "port", "8080"],
+      ["config_file", "config.yaml", null], ["config_file", "requirements.txt", null]
+    ]
+  },
+  "research_paper_excerpt": {
+    "technologies": ["PyTorch", "CUDA", "Hugging Face Transformers", "PEFT", "SentencePiece", "Python", "pandas", "NumPy", "scikit-learn", "NLTK", "TensorBoard", "PyTorch Lightning", "NVIDIA Apex"],
+    "versions": [["PyTorch", "2.1"], ["CUDA", "12.1"], ["Hugging Face Transformers", "4.35"], ["PEFT", "0.6"], ["Python", "3.10"], ["pandas", "2.1"], ["NumPy", "1.26"], ["scikit-learn", "1.3"], ["NLTK", "3.8"], ["TensorBoard", "2.15"], ["PyTorch Lightning", "2.1"], ["PyTorch", "1.13"]],
+    "dependencies": [
+      ["PyTorch Lightning", "REQUIRES", "PyTorch"], ["PyTorch", "USES", "CUDA"]
+    ],
+    "errors": ["RuntimeError: CUDA out of memory"],
+    "configurations": [
+      ["parameter", "learning_rate", "2e-5"], ["parameter", "batch_size", "32"], ["parameter", "epochs", "10"],
+      ["env_var", "CUDA_VISIBLE_DEVICES", "0,1"], ["parameter", "seed", "42"],
+      ["command", "python train.py --config configs/lora.yaml", null], ["config_file", "configs/lora.yaml", null]
+    ]
+  },
+  "shopfront_readme": {
+    "technologies": ["Shopfront", "Next.js", "React", "Tailwind CSS", "Redux Toolkit", "Go", "Gin", "MongoDB", "Node.js", "npm", "TypeScript", "Jest", "Playwright", "Docker", "AWS", "Terraform", "GitHub Actions", "ESLint", "Prisma"],
+    "versions": [["Next.js", "14"], ["React", "18"], ["Tailwind CSS", "3.3"], ["Redux Toolkit", "1.9"], ["Go", "1.21"], ["MongoDB", "7.0"], ["Node.js", "20"], ["npm", "10"], ["TypeScript", "5.2"], ["Jest", "29"], ["Playwright", "1.40"], ["Terraform", "1.6"], ["ESLint", "8.52"], ["Prisma", "5.5"], ["Node.js", "16.13"], ["Node.js", "16"]],
+    "dependencies": [
+      ["Shopfront", "USES", "Next.js"], ["Shopfront", "USES", "React"], ["Shopfront", "USES", "Tailwind CSS"], ["Shopfront", "USES", "Redux Toolkit"],
+      ["Shopfront", "WRITTEN_IN", "Go"], ["Shopfront", "USES", "Gin"], ["Shopfront", "USES", "MongoDB"], ["Shopfront", "REQUIRES", "Node.js"],
+      ["Shopfront", "REQUIRES", "npm"], ["Shopfront", "REQUIRES", "TypeScript"], ["Shopfront", "USES", "Jest"], ["Shopfront", "USES", "Playwright"],
+      ["Shopfront", "USES", "Docker"], ["Shopfront", "RUNS_ON", "AWS"], ["Shopfront", "USES", "Terraform"], ["Shopfront", "USES", "GitHub Actions"],
+      ["Shopfront", "USES", "ESLint"], ["Shopfront", "REQUIRES", "Prisma"], ["Prisma", "REQUIRES", "Node.js"]
+    ],
+    "errors": [
+      "Error: Hydration failed because the initial UI does not match what was rendered on the server",
+      "SyntaxError: Unexpected token '??='",
+      "TypeError: Cannot read properties of undefined (reading 'map')"
+    ],
+    "configurations": [
+      ["command", "npm install", null], ["command", "npm run dev", null], ["command", "npm run build", null],
+      ["env_var", "NEXT_PUBLIC_API_URL", "http://localhost:4000"], ["env_var", "MONGODB_URI", "mongodb://localhost:27017/shopfront"],
+      ["env_var", "STRIPE_SECRET_KEY", "sk_test_xxx"], ["env_var", "JWT_EXPIRY", "3600"], ["config_file", ".env.local", null]
+    ]
+  },
+  "software_manual_visionkit": {
+    "technologies": ["VisionKit", "C++", "Python", "OpenCV", "TensorFlow", "Click", "Qt", "CMake", "GCC", "Clang", "macOS", "Homebrew", "Linux", "apt-get", "pip", "NumPy", "Pillow", "CUDA", "cuDNN"],
+    "versions": [["VisionKit", "1.5.0"], ["OpenCV", "4.8"], ["TensorFlow", "2.14"], ["Click", "8.1"], ["Qt", "6.5"], ["CMake", "3.20"], ["C++", "17"], ["GCC", "11"], ["Clang", "15"], ["NumPy", "1.24"], ["Pillow", "10.0"], ["CUDA", "11.8"], ["cuDNN", "8.6"]],
+    "dependencies": [
+      ["VisionKit", "WRITTEN_IN", "C++"], ["VisionKit", "COMPATIBLE_WITH", "Python"], ["VisionKit", "USES", "OpenCV"], ["VisionKit", "USES", "TensorFlow"],
+      ["VisionKit", "USES", "Click"], ["VisionKit", "USES", "Qt"], ["VisionKit", "REQUIRES", "CMake"], ["VisionKit", "REQUIRES", "C++"],
+      ["VisionKit", "COMPATIBLE_WITH", "GCC"], ["VisionKit", "COMPATIBLE_WITH", "Clang"], ["VisionKit", "COMPATIBLE_WITH", "NumPy"],
+      ["VisionKit", "REQUIRES", "Pillow"], ["VisionKit", "REQUIRES", "CUDA"], ["VisionKit", "REQUIRES", "cuDNN"]
+    ],
+    "errors": [
+      "ImportError: libGL.so.1: cannot open shared object file",
+      "W tensorflow/core/platform/cpu_feature_guard.cc: This TensorFlow binary is optimized to use available CPU instructions",
+      "ValueError", "FileNotFoundError"
+    ],
+    "configurations": [
+      ["command", "brew install opencv cmake", null], ["command", "sudo apt-get install libopencv-dev", null], ["command", "pip install visionkit==1.5.0", null],
+      ["config_file", "visionkit.toml", null], ["parameter", "model_path", null], ["parameter", "num_threads", "4"], ["parameter", "use_gpu", "false"],
+      ["env_var", "VISIONKIT_CACHE_DIR", null], ["env_var", "VISIONKIT_LOG_LEVEL", "DEBUG"]
+    ]
+  }
+}

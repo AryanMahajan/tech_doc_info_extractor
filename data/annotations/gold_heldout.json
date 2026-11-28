@@ -1,0 +1,44 @@
+{
+  "_guidelines": "Held-out documents written after the extractor was developed and annotated before it was run on them. Same guidelines as gold.json. The rules were not tuned on these documents.",
+  "logpipe_operations_guide": {
+    "technologies": ["LogPipe", "Rust", "Elasticsearch", "Apache Kafka", "OpenSSL", "Debian", "CentOS", "systemctl", "logrotate", "Docker", "Helm", "Kubernetes"],
+    "versions": [["LogPipe", "0.9.4"], ["Elasticsearch", "7.17"], ["Apache Kafka", "3.6"], ["OpenSSL", "3.0"], ["Debian", "12"], ["CentOS", "7"], ["Helm", "3.13"], ["Kubernetes", "1.29"]],
+    "dependencies": [
+      ["LogPipe", "WRITTEN_IN", "Rust"], ["LogPipe", "USES", "Elasticsearch"], ["LogPipe", "USES", "Apache Kafka"],
+      ["LogPipe", "REQUIRES", "OpenSSL"], ["LogPipe", "RUNS_ON", "Debian"], ["LogPipe", "RUNS_ON", "CentOS"],
+      ["LogPipe", "USES", "logrotate"], ["LogPipe", "USES", "Docker"], ["LogPipe", "USES", "Helm"], ["LogPipe", "RUNS_ON", "Kubernetes"]
+    ],
+    "errors": ["ERROR sink: connection reset by peer", "PermissionDenied", "error while loading shared libraries: libssl.so.3"],
+    "configurations": [
+      ["command", "systemctl start logpipe", null], ["config_file", "/etc/logpipe/logpipe.yaml", null],
+      ["parameter", "batch_size", "500"], ["parameter", "flush_interval", "5s"],
+      ["env_var", "LOGPIPE_TOKEN", null], ["env_var", "LOGPIPE_ENDPOINT", "https://ingest.example.com"]
+    ]
+  },
+  "notebook_service_readme": {
+    "technologies": ["Notebook Service", "Jupyter", "Flask", "SQLite", "MySQL", "SQLAlchemy", "Python", "Node.js", "Redis", "Vue.js", "Vite", "pip", "Nginx"],
+    "versions": [["Flask", "3.0"], ["MySQL", "8.0"], ["SQLAlchemy", "2.0"], ["Python", "3.11"], ["Node.js", "18"], ["Redis", "6.2"], ["Vue.js", "3.3"], ["Vite", "5.0"]],
+    "dependencies": [
+      ["Notebook Service", "USES", "Jupyter"], ["Notebook Service", "USES", "Flask"], ["Notebook Service", "USES", "SQLite"],
+      ["Notebook Service", "USES", "MySQL"], ["Notebook Service", "USES", "SQLAlchemy"], ["Notebook Service", "REQUIRES", "Python"],
+      ["Notebook Service", "REQUIRES", "Node.js"], ["Notebook Service", "REQUIRES", "Redis"], ["Notebook Service", "USES", "Vue.js"],
+      ["Notebook Service", "USES", "Vite"]
+    ],
+    "errors": ["sqlalchemy.exc.OperationalError", "413 Request Entity Too Large", "KeyError: 'kernel_id'"],
+    "configurations": [
+      ["command", "pip install -r requirements.txt", null], ["command", "flask db upgrade", null],
+      ["config_file", "config.example.ini", null], ["config_file", "config.ini", null], ["config_file", "requirements.txt", null],
+      ["env_var", "SECRET_KEY", null], ["env_var", "NOTEBOOK_ROOT", "/srv/notebooks"]
+    ]
+  },
+  "mobile_build_notes": {
+    "technologies": ["Kotlin", "Gradle", "Android", "JDK", "Swift", "Xcode", "iOS", "GraphQL", "Apollo Server", "Retrofit", "Room", "Sentry", "Jenkins", "Fastlane"],
+    "versions": [["Kotlin", "1.9"], ["Gradle", "8.4"], ["Android", "14"], ["JDK", "17"], ["Swift", "5.9"], ["Xcode", "15"], ["Apollo Server", "4"], ["Retrofit", "2.9"], ["Room", "2.6"], ["Fastlane", "2.217"]],
+    "dependencies": [],
+    "errors": ["Execution failed for task ':app:mergeDebugResources'", "java.lang.NullPointerException", "Deprecated Gradle features were used in this build"],
+    "configurations": [
+      ["env_var", "API_BASE_URL", null], ["env_var", "ANDROID_KEYSTORE_PATH", null],
+      ["config_file", "gradle.properties", null], ["parameter", "org.gradle.jvmargs", "-Xmx4g"]
+    ]
+  }
+}

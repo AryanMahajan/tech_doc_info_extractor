@@ -1,0 +1,379 @@
+{
+  "overall": {
+    "technologies": {
+      "precision": 0.9797979797979798,
+      "recall": 1.0,
+      "f1": 0.989795918367347,
+      "tp": 97,
+      "fp": 2,
+      "fn": 0
+    },
+    "versions": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 82,
+      "fp": 0,
+      "fn": 0
+    },
+    "dependencies": {
+      "precision": 0.9807692307692307,
+      "recall": 0.796875,
+      "f1": 0.8793103448275861,
+      "tp": 51,
+      "fp": 1,
+      "fn": 13
+    },
+    "dependencies_unlabelled": {
+      "precision": 1.0,
+      "recall": 0.819672131147541,
+      "f1": 0.9009009009009009,
+      "tp": 50,
+      "fp": 0,
+      "fn": 11
+    },
+    "errors": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 24,
+      "fp": 0,
+      "fn": 0
+    },
+    "errors_partial": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 24,
+      "fp": 0,
+      "fn": 0
+    },
+    "configurations": {
+      "precision": 1.0,
+      "recall": 0.9607843137254902,
+      "f1": 0.98,
+      "tp": 49,
+      "fp": 0,
+      "fn": 2
+    },
+    "config_value_accuracy": {
+      "correct": 24,
+      "total": 24,
+      "accuracy": 1.0
+    },
+    "macro_f1_main": 0.9698212526389867
+  },
+  "per_document": [
+    {
+      "document": "api_reference_payments",
+      "technologies_p": 1.0,
+      "technologies_r": 1.0,
+      "technologies_f1": 1.0,
+      "versions_p": 1.0,
+      "versions_r": 1.0,
+      "versions_f1": 1.0,
+      "dependencies_p": 1.0,
+      "dependencies_r": 0.6,
+      "dependencies_f1": 0.7499999999999999,
+      "dependencies_unlabelled_p": 1.0,
+      "dependencies_unlabelled_r": 0.6666666666666666,
+      "dependencies_unlabelled_f1": 0.8,
+      "errors_p": 1.0,
+      "errors_r": 1.0,
+      "errors_f1": 1.0,
+      "errors_partial_p": 1.0,
+      "errors_partial_r": 1.0,
+      "errors_partial_f1": 1.0,
+      "configurations_p": 1.0,
+      "configurations_r": 1.0,
+      "configurations_f1": 1.0
+    },
+    {
+      "document": "incident_report_cluster",
+      "technologies_p": 1.0,
+      "technologies_r": 1.0,
+      "technologies_f1": 1.0,
+      "versions_p": 1.0,
+      "versions_r": 1.0,
+      "versions_f1": 1.0,
+      "dependencies_p": 1.0,
+      "dependencies_r": 0.6666666666666666,
+      "dependencies_f1": 0.8,
+      "dependencies_unlabelled_p": 1.0,
+      "dependencies_unlabelled_r": 0.6666666666666666,
+      "dependencies_unlabelled_f1": 0.8,
+      "errors_p": 1.0,
+      "errors_r": 1.0,
+      "errors_f1": 1.0,
+      "errors_partial_p": 1.0,
+      "errors_partial_r": 1.0,
+      "errors_partial_f1": 1.0,
+      "configurations_p": 1.0,
+      "configurations_r": 1.0,
+      "configurations_f1": 1.0
+    },
+    {
+      "document": "install_guide_dataflow",
+      "technologies_p": 1.0,
+      "technologies_r": 1.0,
+      "technologies_f1": 1.0,
+      "versions_p": 1.0,
+      "versions_r": 1.0,
+      "versions_f1": 1.0,
+      "dependencies_p": 1.0,
+      "dependencies_r": 1.0,
+      "dependencies_f1": 1.0,
+      "dependencies_unlabelled_p": 1.0,
+      "dependencies_unlabelled_r": 1.0,
+      "dependencies_unlabelled_f1": 1.0,
+      "errors_p": 1.0,
+      "errors_r": 1.0,
+      "errors_f1": 1.0,
+      "errors_partial_p": 1.0,
+      "errors_partial_r": 1.0,
+      "errors_partial_f1": 1.0,
+      "configurations_p": 1.0,
+      "configurations_r": 0.9411764705882353,
+      "configurations_f1": 0.9696969696969697
+    },
+    {
+      "document": "research_paper_excerpt",
+      "technologies_p": 0.8666666666666667,
+      "technologies_r": 1.0,
+      "technologies_f1": 0.9285714285714286,
+      "versions_p": 1.0,
+      "versions_r": 1.0,
+      "versions_f1": 1.0,
+      "dependencies_p": 1.0,
+      "dependencies_r": 0.5,
+      "dependencies_f1": 0.6666666666666666,
+      "dependencies_unlabelled_p": 1.0,
+      "dependencies_unlabelled_r": 0.5,
+      "dependencies_unlabelled_f1": 0.6666666666666666,
+      "errors_p": 1.0,
+      "errors_r": 1.0,
+      "errors_f1": 1.0,
+      "errors_partial_p": 1.0,
+      "errors_partial_r": 1.0,
+      "errors_partial_f1": 1.0,
+      "configurations_p": 1.0,
+      "configurations_r": 0.8571428571428571,
+      "configurations_f1": 0.923076923076923
+    },
+    {
+      "document": "shopfront_readme",
+      "technologies_p": 1.0,
+      "technologies_r": 1.0,
+      "technologies_f1": 1.0,
+      "versions_p": 1.0,
+      "versions_r": 1.0,
+      "versions_f1": 1.0,
+      "dependencies_p": 1.0,
+      "dependencies_r": 0.7894736842105263,
+      "dependencies_f1": 0.8823529411764706,
+      "dependencies_unlabelled_p": 1.0,
+      "dependencies_unlabelled_r": 0.7894736842105263,
+      "dependencies_unlabelled_f1": 0.8823529411764706,
+      "errors_p": 1.0,
+      "errors_r": 1.0,
+      "errors_f1": 1.0,
+      "errors_partial_p": 1.0,
+      "errors_partial_r": 1.0,
+      "errors_partial_f1": 1.0,
+      "configurations_p": 1.0,
+      "configurations_r": 1.0,
+      "configurations_f1": 1.0
+    },
+    {
+      "document": "software_manual_visionkit",
+      "technologies_p": 1.0,
+      "technologies_r": 1.0,
+      "technologies_f1": 1.0,
+      "versions_p": 1.0,
+      "versions_r": 1.0,
+      "versions_f1": 1.0,
+      "dependencies_p": 0.9166666666666666,
+      "dependencies_r": 0.7857142857142857,
+      "dependencies_f1": 0.8461538461538461,
+      "dependencies_unlabelled_p": 1.0,
+      "dependencies_unlabelled_r": 0.8461538461538461,
+      "dependencies_unlabelled_f1": 0.9166666666666666,
+      "errors_p": 1.0,
+      "errors_r": 1.0,
+      "errors_f1": 1.0,
+      "errors_partial_p": 1.0,
+      "errors_partial_r": 1.0,
+      "errors_partial_f1": 1.0,
+      "configurations_p": 1.0,
+      "configurations_r": 1.0,
+      "configurations_f1": 1.0
+    }
+  ],
+  "analysis": {
+    "api_reference_payments": {
+      "technologies": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "versions": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "dependencies": {
+        "false_positives": [],
+        "false_negatives": [
+          "('paylink', 'COMPATIBLE_WITH', 'go')",
+          "('paylink', 'COMPATIBLE_WITH', 'java')",
+          "('paylink', 'COMPATIBLE_WITH', 'python')",
+          "('paylink', 'COMPATIBLE_WITH', 'typescript')"
+        ]
+      },
+      "errors_partial": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "configurations": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "config_value_errors": []
+    },
+    "incident_report_cluster": {
+      "technologies": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "versions": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "dependencies": {
+        "false_positives": [],
+        "false_negatives": [
+          "('apachespark', 'RUNS_ON', 'hadoop')"
+        ]
+      },
+      "errors_partial": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "configurations": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "config_value_errors": []
+    },
+    "install_guide_dataflow": {
+      "technologies": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "versions": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "dependencies": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "errors_partial": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "configurations": {
+        "false_positives": [],
+        "false_negatives": [
+          "('parameter', 'port')"
+        ]
+      },
+      "config_value_errors": []
+    },
+    "research_paper_excerpt": {
+      "technologies": {
+        "false_positives": [
+          "lora",
+          "starcoder"
+        ],
+        "false_negatives": []
+      },
+      "versions": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "dependencies": {
+        "false_positives": [],
+        "false_negatives": [
+          "('pytorch', 'USES', 'cuda')"
+        ]
+      },
+      "errors_partial": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "configurations": {
+        "false_positives": [],
+        "false_negatives": [
+          "('config_file', 'configslorayaml')"
+        ]
+      },
+      "config_value_errors": []
+    },
+    "shopfront_readme": {
+      "technologies": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "versions": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "dependencies": {
+        "false_positives": [],
+        "false_negatives": [
+          "('shopfront', 'REQUIRES', 'nodejs')",
+          "('shopfront', 'REQUIRES', 'npm')",
+          "('shopfront', 'USES', 'mongodb')",
+          "('shopfront', 'USES', 'react')"
+        ]
+      },
+      "errors_partial": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "configurations": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "config_value_errors": []
+    },
+    "software_manual_visionkit": {
+      "technologies": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "versions": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "dependencies": {
+        "false_positives": [
+          "('visionkit', 'COMPATIBLE_WITH', 'c++')"
+        ],
+        "false_negatives": [
+          "('visionkit', 'COMPATIBLE_WITH', 'python')",
+          "('visionkit', 'REQUIRES', 'c++')",
+          "('visionkit', 'REQUIRES', 'cudnn')"
+        ]
+      },
+      "errors_partial": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "configurations": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "config_value_errors": []
+    }
+  }
+}

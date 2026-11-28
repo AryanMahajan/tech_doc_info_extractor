@@ -1,0 +1,276 @@
+{
+  "overall": {
+    "technologies": {
+      "precision": 0.9393939393939394,
+      "recall": 0.7948717948717948,
+      "f1": 0.8611111111111112,
+      "tp": 31,
+      "fp": 2,
+      "fn": 8
+    },
+    "versions": {
+      "precision": 1.0,
+      "recall": 0.8846153846153846,
+      "f1": 0.9387755102040816,
+      "tp": 23,
+      "fp": 0,
+      "fn": 3
+    },
+    "dependencies": {
+      "precision": 0.5,
+      "recall": 0.15,
+      "f1": 0.23076923076923075,
+      "tp": 3,
+      "fp": 3,
+      "fn": 17
+    },
+    "dependencies_unlabelled": {
+      "precision": 0.5,
+      "recall": 0.15,
+      "f1": 0.23076923076923075,
+      "tp": 3,
+      "fp": 3,
+      "fn": 17
+    },
+    "errors": {
+      "precision": 1.0,
+      "recall": 0.7777777777777778,
+      "f1": 0.8750000000000001,
+      "tp": 7,
+      "fp": 0,
+      "fn": 2
+    },
+    "errors_partial": {
+      "precision": 1.0,
+      "recall": 0.7777777777777778,
+      "f1": 0.8750000000000001,
+      "tp": 7,
+      "fp": 0,
+      "fn": 2
+    },
+    "configurations": {
+      "precision": 0.8666666666666667,
+      "recall": 0.7647058823529411,
+      "f1": 0.8125,
+      "tp": 13,
+      "fp": 2,
+      "fn": 4
+    },
+    "config_value_accuracy": {
+      "correct": 4,
+      "total": 5,
+      "accuracy": 0.8
+    },
+    "macro_f1_main": 0.7436311704168846
+  },
+  "per_document": [
+    {
+      "document": "logpipe_operations_guide",
+      "technologies_p": 0.9090909090909091,
+      "technologies_r": 0.8333333333333334,
+      "technologies_f1": 0.8695652173913043,
+      "versions_p": 1.0,
+      "versions_r": 1.0,
+      "versions_f1": 1.0,
+      "dependencies_p": 1.0,
+      "dependencies_r": 0.3,
+      "dependencies_f1": 0.4615384615384615,
+      "dependencies_unlabelled_p": 1.0,
+      "dependencies_unlabelled_r": 0.3,
+      "dependencies_unlabelled_f1": 0.4615384615384615,
+      "errors_p": 1.0,
+      "errors_r": 0.6666666666666666,
+      "errors_f1": 0.8,
+      "errors_partial_p": 1.0,
+      "errors_partial_r": 0.6666666666666666,
+      "errors_partial_f1": 0.8,
+      "configurations_p": 1.0,
+      "configurations_r": 0.6666666666666666,
+      "configurations_f1": 0.8
+    },
+    {
+      "document": "mobile_build_notes",
+      "technologies_p": 1.0,
+      "technologies_r": 0.6428571428571429,
+      "technologies_f1": 0.782608695652174,
+      "versions_p": 1.0,
+      "versions_r": 0.7,
+      "versions_f1": 0.8235294117647058,
+      "dependencies_p": 0.0,
+      "dependencies_r": 0.0,
+      "dependencies_f1": 0.0,
+      "dependencies_unlabelled_p": 0.0,
+      "dependencies_unlabelled_r": 0.0,
+      "dependencies_unlabelled_f1": 0.0,
+      "errors_p": 1.0,
+      "errors_r": 1.0,
+      "errors_f1": 1.0,
+      "errors_partial_p": 1.0,
+      "errors_partial_r": 1.0,
+      "errors_partial_f1": 1.0,
+      "configurations_p": 1.0,
+      "configurations_r": 0.75,
+      "configurations_f1": 0.8571428571428571
+    },
+    {
+      "document": "notebook_service_readme",
+      "technologies_p": 0.9230769230769231,
+      "technologies_r": 0.9230769230769231,
+      "technologies_f1": 0.9230769230769231,
+      "versions_p": 1.0,
+      "versions_r": 1.0,
+      "versions_f1": 1.0,
+      "dependencies_p": 0.0,
+      "dependencies_r": 0.0,
+      "dependencies_f1": 0.0,
+      "dependencies_unlabelled_p": 0.0,
+      "dependencies_unlabelled_r": 0.0,
+      "dependencies_unlabelled_f1": 0.0,
+      "errors_p": 1.0,
+      "errors_r": 0.6666666666666666,
+      "errors_f1": 0.8,
+      "errors_partial_p": 1.0,
+      "errors_partial_r": 0.6666666666666666,
+      "errors_partial_f1": 0.8,
+      "configurations_p": 0.75,
+      "configurations_r": 0.8571428571428571,
+      "configurations_f1": 0.7999999999999999
+    }
+  ],
+  "analysis": {
+    "logpipe_operations_guide": {
+      "technologies": {
+        "false_positives": [
+          "permissiondenied"
+        ],
+        "false_negatives": [
+          "logrotate",
+          "systemctl"
+        ]
+      },
+      "versions": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "dependencies": {
+        "false_positives": [],
+        "false_negatives": [
+          "('logpipe', 'RUNS_ON', 'centos')",
+          "('logpipe', 'RUNS_ON', 'debian')",
+          "('logpipe', 'RUNS_ON', 'kubernetes')",
+          "('logpipe', 'USES', 'apachekafka')",
+          "('logpipe', 'USES', 'docker')",
+          "('logpipe', 'USES', 'elasticsearch')",
+          "('logpipe', 'USES', 'logrotate')"
+        ]
+      },
+      "errors_partial": {
+        "false_positives": [],
+        "false_negatives": [
+          "PermissionDenied"
+        ]
+      },
+      "configurations": {
+        "false_positives": [],
+        "false_negatives": [
+          "('command', 'systemctlstartlogpipe')",
+          "('config_file', 'etclogpipelogpipeyaml')"
+        ]
+      },
+      "config_value_errors": [
+        {
+          "name": "batch_size",
+          "gold": "500",
+          "predicted": [
+            ""
+          ]
+        }
+      ]
+    },
+    "mobile_build_notes": {
+      "technologies": {
+        "false_positives": [],
+        "false_negatives": [
+          "apolloserver",
+          "graphql",
+          "jdk",
+          "sentry",
+          "xcode"
+        ]
+      },
+      "versions": {
+        "false_positives": [],
+        "false_negatives": [
+          "('apolloserver', '4')",
+          "('jdk', '17')",
+          "('xcode', '15')"
+        ]
+      },
+      "dependencies": {
+        "false_positives": [
+          "('android', 'REQUIRES', 'retrofit')",
+          "('android', 'REQUIRES', 'room')"
+        ],
+        "false_negatives": []
+      },
+      "errors_partial": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "configurations": {
+        "false_positives": [],
+        "false_negatives": [
+          "('env_var', 'androidkeystorepath')"
+        ]
+      },
+      "config_value_errors": []
+    },
+    "notebook_service_readme": {
+      "technologies": {
+        "false_positives": [
+          "notebook"
+        ],
+        "false_negatives": [
+          "notebookservice"
+        ]
+      },
+      "versions": {
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "dependencies": {
+        "false_positives": [
+          "('notebook', 'USES', 'vuejs')"
+        ],
+        "false_negatives": [
+          "('notebookservice', 'REQUIRES', 'nodejs')",
+          "('notebookservice', 'REQUIRES', 'python')",
+          "('notebookservice', 'REQUIRES', 'redis')",
+          "('notebookservice', 'USES', 'flask')",
+          "('notebookservice', 'USES', 'jupyter')",
+          "('notebookservice', 'USES', 'mysql')",
+          "('notebookservice', 'USES', 'sqlalchemy')",
+          "('notebookservice', 'USES', 'sqlite')",
+          "('notebookservice', 'USES', 'vite')",
+          "('notebookservice', 'USES', 'vuejs')"
+        ]
+      },
+      "errors_partial": {
+        "false_positives": [],
+        "false_negatives": [
+          "413 Request Entity Too Large"
+        ]
+      },
+      "configurations": {
+        "false_positives": [
+          "('parameter', 'configexampleini')",
+          "('parameter', 'kernelid')"
+        ],
+        "false_negatives": [
+          "('command', 'flaskdbupgrade')"
+        ]
+      },
+      "config_value_errors": []
+    }
+  }
+}

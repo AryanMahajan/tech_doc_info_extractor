@@ -22,6 +22,7 @@ from .nlp import DEFAULT_MODEL, build_nlp, get_knowledge_base
 from .preprocess import ProcessedDocument, preprocess
 from .relations import extract_relations
 
+_RELEASE_RE = re.compile(r"\b(?:[Vv]ersion|[Rr]elease)\s+v?(\d+(?:\.\d+)+)\b")
 _GENERIC_TITLE_WORDS = {
     "the", "a", "an", "user", "users", "installation", "install", "guide", "manual", "reference", "report",
     "incident", "introduction", "overview", "efficient", "how", "getting", "started", "api", "rest", "web",
@@ -93,7 +94,7 @@ class TechDocExtractor:
             },
             "primary_system": primary,
             "technologies": technologies,
-            "versions": self._versions(analyzed, canon, doc, tech_lookup),
+            "versions": self._versions(analyzed, canon, doc, tech_lookup, primary),
             "dependencies": [r.to_dict() for r in relations],
             "errors": [self._error_record(e, seg_by_index, analyzed, canon, tech_lookup, primary) for e in errors],
             "configurations": [self._config_record(c, seg_by_index, tech_lookup) for c in configs],
@@ -160,7 +161,7 @@ class TechDocExtractor:
                 lookup.setdefault(alias, canonical)
         return lookup
 
-    def _versions(self, analyzed, canon, doc, tech_lookup) -> list[dict]:
+    def _versions(self, analyzed, canon, doc, tech_lookup, primary) -> list[dict]:
         out, seen = [], set()
         for seg in analyzed:
             for m in seg.techs:
@@ -182,6 +183,21 @@ class TechDocExtractor:
                 seen.add(key)
                 out.append({"technology": name, "version": ver, "constraint": f"{op}{ver}",
                             "evidence": s.text, "section": s.section, "segment": s.index, "method": "command"})
+        # Release statements without a named technology ("Version 2.4.0 added webhooks")
+        # describe the documented system itself.
+        if primary:
+            for s in doc.segments:
+                for m in _RELEASE_RE.finditer(s.text):
+                    before = s.text[: m.start()].split()
+                    if before and before[-1].lower().strip("(,") in tech_lookup:
+                        continue
+                    ver = m.group(1)
+                    key = (primary.lower(), ver, f"=={ver}")
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    out.append({"technology": primary, "version": ver, "constraint": f"=={ver}",
+                                "evidence": s.text, "section": s.section, "segment": s.index, "method": "release"})
         return out
 
     @staticmethod
