@@ -1,0 +1,46 @@
+{
+  "_comment": "Gazetteer of technologies. 'aliases' are matched case-insensitively unless 'case_sensitive' is true (used for names that are also common English words). 'needs_context' entries are kept only when followed by a version or a word such as library/package, or when they occur inside a command.",
+  "language": {
+    "Python": {}, "Java": {}, "JavaScript": {"aliases": ["JS"]}, "TypeScript": {},
+    "C++": {"aliases": ["cpp"]}, "C#": {}, "Go": {"aliases": ["Golang"], "case_sensitive": true},
+    "Rust": {"case_sensitive": true}, "Ruby": {"case_sensitive": true}, "PHP": {}, "Scala": {}, "Kotlin": {}, "Swift": {"case_sensitive": true},
+    "R": {"case_sensitive": true, "needs_context": true}, "Bash": {}, "Shell": {"case_sensitive": true, "needs_context": true}, "SQL": {}, "Perl": {}, "Lua": {}, "Dart": {},
+    "HTML": {}, "CSS": {"case_sensitive": true}, "Julia": {"case_sensitive": true}, "MATLAB": {}
+  },
+  "framework": {
+    "Django": {}, "Flask": {}, "FastAPI": {}, "Express": {"aliases": ["Express.js"], "case_sensitive": true},
+    "React": {"aliases": ["React.js", "ReactJS"]}, "Next.js": {"aliases": ["NextJS"]}, "Vue.js": {"aliases": ["Vue"]},
+    "Angular": {}, "Svelte": {}, "Spring Boot": {}, "Spring": {"case_sensitive": true}, "Ruby on Rails": {"aliases": ["Rails"]},
+    "Laravel": {}, "Gin": {"case_sensitive": true}, "ASP.NET": {}, ".NET": {}, "Tailwind CSS": {"aliases": ["Tailwind"]},
+    "Bootstrap": {"case_sensitive": true}, "TensorFlow": {}, "PyTorch": {}, "PyTorch Lightning": {}, "Keras": {}, "JAX": {},
+    "Hugging Face Transformers": {"aliases": ["Transformers"]}, "Qt": {"case_sensitive": true}, "Electron": {"case_sensitive": true},
+    "Apache Spark": {"aliases": ["Spark", "PySpark"]}, "Hadoop": {"aliases": ["Apache Hadoop"]}, "Celery": {}
+  },
+  "library": {
+    "NumPy": {}, "pandas": {}, "scikit-learn": {"aliases": ["sklearn"]}, "SciPy": {}, "Matplotlib": {}, "seaborn": {},
+    "NLTK": {}, "spaCy": {}, "OpenCV": {"aliases": ["cv2"]}, "Pillow": {"aliases": ["PIL"]}, "requests": {"case_sensitive": true, "needs_context": true},
+    "psycopg2": {}, "psycopg2-binary": {}, "SQLAlchemy": {}, "Pydantic": {}, "PEFT": {}, "SentencePiece": {},
+    "Redux Toolkit": {"aliases": ["Redux"]}, "axios": {}, "Prisma": {}, "Lodash": {}, "jQuery": {}, "Click": {"case_sensitive": true},
+    "Delta Lake": {}, "NVIDIA Apex": {"aliases": ["Apex"]}, "cuDNN": {}, "CUDA": {}, "libGL": {}, "Boost": {"case_sensitive": true},
+    "PyMuPDF": {}, "python-docx": {}, "Hibernate": {}, "JUnit": {}
+  },
+  "database": {
+    "PostgreSQL": {"aliases": ["Postgres"]}, "MySQL": {}, "SQLite": {}, "MongoDB": {}, "Redis": {}, "Elasticsearch": {},
+    "Cassandra": {}, "MariaDB": {}, "Oracle Database": {}, "DynamoDB": {}, "HDFS": {}, "Neo4j": {}
+  },
+  "tool": {
+    "Docker": {}, "Docker Compose": {}, "Kubernetes": {"aliases": ["K8s"]}, "kubectl": {}, "Helm": {"case_sensitive": true},
+    "Terraform": {}, "Ansible": {}, "Jenkins": {}, "GitHub Actions": {}, "Git": {"case_sensitive": true}, "npm": {}, "Yarn": {"case_sensitive": true},
+    "pip": {}, "conda": {}, "Maven": {}, "Gradle": {}, "CMake": {}, "GCC": {}, "Clang": {}, "Make": {"case_sensitive": true, "needs_context": true},
+    "Homebrew": {"aliases": ["brew"]}, "apt-get": {"aliases": ["apt"]}, "Nginx": {}, "Apache Kafka": {"aliases": ["Kafka"]},
+    "RabbitMQ": {}, "Prometheus": {}, "Grafana": {}, "Kibana": {}, "Logstash": {}, "TensorBoard": {}, "Airflow": {"aliases": ["Apache Airflow"]},
+    "Jest": {"case_sensitive": true}, "Playwright": {}, "pytest": {}, "ESLint": {}, "Webpack": {}, "Vite": {"case_sensitive": true},
+    "Jupyter": {}, "VS Code": {"aliases": ["Visual Studio Code"]}, "Postman": {}, "Node.js": {"aliases": ["NodeJS"]}
+  },
+  "platform": {
+    "Linux": {}, "Ubuntu": {}, "Debian": {}, "CentOS": {}, "Red Hat Enterprise Linux": {"aliases": ["RHEL"]}, "Windows": {"case_sensitive": true},
+    "Windows Server": {}, "macOS": {"aliases": ["Mac OS X", "OS X"]}, "Android": {}, "iOS": {"case_sensitive": true},
+    "AWS": {"aliases": ["Amazon Web Services"]}, "Azure": {"aliases": ["Microsoft Azure"]}, "Google Cloud": {"aliases": ["GCP"]},
+    "Heroku": {}, "Vercel": {}, "JVM": {}
+  }
+}
