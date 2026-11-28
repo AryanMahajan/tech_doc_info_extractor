@@ -1,0 +1,21 @@
+Incident Report: Analytics Cluster Outage (INC-20481)
+
+Summary
+
+On 14 March, the analytics cluster running Apache Spark 3.4.1 on Hadoop 3.3.6 became unavailable for approximately two hours. The cluster is managed by Kubernetes 1.27 and monitored with Prometheus 2.47 and Grafana 10.1. Log aggregation is handled by Elasticsearch 8.10 with Kibana 8.10.
+
+Timeline
+
+At 09:12 the Spark driver logged "java.lang.OutOfMemoryError: Java heap space" while processing the nightly batch job. Shortly afterwards, executors failed with "org.apache.spark.SparkException: Job aborted due to stage failure". The HDFS NameNode reported "WARN: Low disk space on /data volume". At 09:40 Kubernetes reported CrashLoopBackOff for the spark-driver pod.
+
+Root Cause
+
+The batch job was configured with spark.executor.memory=4g and spark.driver.memory=2g, which was insufficient after the dataset grew. The job is written in Scala 2.12 and depends on Delta Lake 2.4, which requires Spark 3.4.
+
+Resolution
+
+The team set spark.executor.memory to 8g and set spark.driver.memory to 4g. The environment variable SPARK_HOME=/opt/spark was corrected on the worker nodes. The deployment was restarted using kubectl rollout restart deployment/spark-driver.
+
+Follow-up Actions
+
+Upgrade the Airflow 2.7 scheduler, which depends on Python 3.11, and migrate legacy Bash scripts to Python. Configure alerting in Grafana for heap usage above 85%.

@@ -1,0 +1,7 @@
+spacy>=3.7,<4.0
+nltk>=3.8
+pymupdf>=1.23
+python-docx>=1.1
+pandas>=2.0
+pytest>=7.0
+# English pipeline for spaCy:  python -m spacy download en_core_web_sm

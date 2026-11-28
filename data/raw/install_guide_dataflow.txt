@@ -1,0 +1,40 @@
+DataFlow Server Installation Guide
+
+1. System Requirements
+
+DataFlow Server 3.2.1 requires Python 3.9 or later and runs on Ubuntu 20.04, Debian 11 and Windows Server 2019. The web dashboard is built with React 18.2 and is served by Nginx 1.24. A running PostgreSQL 14 instance is required for metadata storage, and Redis 7.0 is used as the task queue backend.
+
+2. Installing Dependencies
+
+DataFlow depends on Django 4.2 and Celery 5.3. It also requires psycopg2 2.9.6 for database access. Install the Python dependencies with the following command:
+
+    pip install -r requirements.txt
+
+Alternatively, install the core package directly using pip install dataflow-server==3.2.1. Note that DataFlow is not compatible with Django 5.0 or later.
+
+The ingestion worker uses Apache Kafka 3.5 for streaming and requires Java 17. Docker 24.0 and Kubernetes 1.28 are supported for container deployments.
+
+3. Configuration
+
+Set the following environment variables before starting the server:
+
+    export DATABASE_URL=postgresql://dataflow:secret@localhost:5432/dataflow
+    export REDIS_HOST=localhost
+    export REDIS_PORT=6379
+    export DATAFLOW_DEBUG=false
+
+In config.yaml, set max_workers to 8 and set timeout to 30 seconds. The parameter log_level defaults to INFO. To enable TLS, set ssl_enabled = true and point ssl_cert_path to your certificate file.
+
+4. Starting the Service
+
+Run python manage.py migrate to initialise the database schema, then start the server with docker compose up -d. The dashboard listens on port 8080 by default.
+
+5. Troubleshooting
+
+If you see "ModuleNotFoundError: No module named 'psycopg2'", install the binary package with pip install psycopg2-binary.
+
+The error "django.db.utils.OperationalError: could not connect to server: Connection refused" indicates that PostgreSQL is not running or DATABASE_URL is incorrect.
+
+A ConnectionRefusedError raised by the Celery worker usually means Redis is unreachable on REDIS_PORT.
+
+Warning: DeprecationWarning: the 'dataflow.legacy' module is deprecated and will be removed in version 4.0.

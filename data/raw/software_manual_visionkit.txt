@@ -1,0 +1,23 @@
+VisionKit User Manual
+
+Introduction
+
+VisionKit 1.5.0 is an open-source computer vision toolkit written in C++ with Python bindings. It is built on OpenCV 4.8 and uses TensorFlow 2.14 for deep learning inference. The command-line interface is implemented with Click 8.1, and the optional GUI uses Qt 6.5.
+
+Installation
+
+VisionKit requires CMake 3.20 or higher and a compiler supporting C++17, such as GCC 11 or Clang 15. On macOS, install the native dependencies with brew install opencv cmake. On Linux, run sudo apt-get install libopencv-dev. Then install the Python package using pip install visionkit==1.5.0.
+
+VisionKit is compatible with NumPy 1.24 and requires Pillow 10.0 for image IO. GPU acceleration requires CUDA 11.8 and cuDNN 8.6.
+
+Configuration
+
+The configuration file visionkit.toml controls runtime behaviour. Set model_path to the directory containing exported models, and set num_threads to 4 for multi-core inference. The option use_gpu = false disables GPU acceleration. The environment variable VISIONKIT_CACHE_DIR controls where downloaded models are stored, and VISIONKIT_LOG_LEVEL=DEBUG enables verbose logging.
+
+Common Errors
+
+ImportError: libGL.so.1: cannot open shared object file. Install the libgl1 package to fix it.
+
+If TensorFlow prints "W tensorflow/core/platform/cpu_feature_guard.cc: This TensorFlow binary is optimized to use available CPU instructions", the warning can be safely ignored.
+
+A ValueError is raised when an input image has an unsupported number of channels. FileNotFoundError indicates that model_path does not point to an existing directory.
