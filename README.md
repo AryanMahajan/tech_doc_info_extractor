@@ -42,6 +42,14 @@ outputs/
 
 Example output is in [`examples/`](examples/).
 
+### Web UI
+
+```bash
+streamlit run app.py
+```
+
+Upload a document (TXT, MD, DOCX, PDF) or paste text. The page shows each extracted type in its own tab with the evidence sentence, and lets you download the CSV tables and JSON.
+
 ### Python API
 
 ```python
@@ -133,6 +141,7 @@ data/
   samples/              multi-format corpus (TXT, MD, DOCX, PDF)
   heldout/              held-out test documents
   annotations/          gold labels (dev and held-out)
+app.py                  Streamlit web UI
 results.md              test, evaluation and performance results
 docs/                   methodology and evaluation reports
 examples/               sample outputs

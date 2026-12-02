@@ -6,3 +6,4 @@ pandas>=2.0
 pytest>=7.0
 # English pipeline for spaCy:  python -m spacy download en_core_web_sm
 pytest-cov>=4.0
+streamlit>=1.30
